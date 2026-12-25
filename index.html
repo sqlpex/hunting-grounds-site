@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Hunting Grounds</title>
+<meta name="claude:search" content="Product website for Hunting Grounds, an offline hunting map app for iPhone and Android, in Bulgarian and English. Visitors switch the map between day, night and red light, try recording a sighting, turn the wind and read about hunts, sharing and privacy. Looks like a topographic map with blaze orange.">
+<meta name="description" content="Лична ловна карта, която работи и там, където няма обхват. Територии, наблюдения, тракове и ловен дневник за малка група.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/sofia-xc-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Bulgarian is the text in the page. English sits beside it in data-en (data-en-alt / data-en-label for attributes); main.js swaps them. -->
+<a class="skip" href="#main" data-en="Skip to content">Към съдържанието</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header>
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="32" height="32">Hunting Grounds</a>
+  <nav aria-label="Основна навигация" data-en-label="Main">
+    <a href="#sighting" data-en="Sightings">Наблюдения</a>
+    <a href="#hunt" data-en="On a hunt">На лов</a>
+    <a href="#group" data-en="Sharing">Споделяне</a>
+    <a href="#faq" data-en="Questions">Въпроси</a>
+  </nav>
+  <button id="lang" type="button" lang="en">English</button>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <use href="#terrain"/>
+    <path class="area" d="M905 95 1330 40 1545 260 1500 640 1230 850 860 760 770 420Z"/>
+    <path class="track" d="M1120 790C960 770 800 720 790 610S880 470 850 370 900 190 1010 170 1330 130 1410 230 1480 420 1430 520 1470 690 1380 730"/>
+    <g id="heroPins"></g>
+  </svg>
+  <div class="wrap">
+    <div class="pitch">
+      <h1 data-en="The hunting map that works without signal">Ловната карта, която работи и без обхват</h1>
+      <p class="lead" data-en="Territories, stands, sightings, GPS tracks and a hunting journal for you and your group. No account, no server, no ads.">Територии, чакала, наблюдения, GPS тракове и ловен дневник за вас и групата ви. Без регистрация, без сървър и без реклами.</p>
+      <div class="modes" role="group" aria-label="Цветове на картата" data-en-label="Map colours">
+        <button type="button" data-set="day" data-en="Day">Ден</button>
+        <button type="button" data-set="night" data-en="Night">Нощ</button>
+        <button type="button" data-set="red" data-en="Red light">Червена светлина</button>
+      </div>
+      <p class="note" data-en="In development for iPhone and Android.">В разработка за iPhone и Android.</p>
+    </div>
+    <div class="phone" id="heroPhone">
+      <img data-shot="day" src="img/map.webp" width="540" height="1200" alt="Картата в приложението с територия, чакала, наблюдения и трак" data-en-alt="The app's map with a territory, stands, sightings and a track">
+      <img data-shot="night" src="img/night.webp" width="540" height="1200" alt="Същата карта в нощни цветове" data-en-alt="The same map in night colours">
+      <img data-shot="red" src="img/red-light.webp" width="540" height="1200" alt="Същата карта в червена светлина" data-en-alt="The same map in red light">
+    </div>
+  </div>
+</section>
+
+<section class="offline">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Save the area at home. Leave the signal behind.">Запазете района вкъщи. После обхватът не ви трябва.</h2>
+      <p data-en="The evening before, fit your hunting area on the screen and download it on Wi-Fi. In the forest the map, GPS, sightings and journal all work in airplane mode.">Предната вечер наместете ловния район на екрана и го изтеглете на Wi-Fi. В гората картата, GPS, наблюденията и дневникът работят и в самолетен режим.</p>
+    </div>
+    <dl>
+      <div><dt data-en="1,246 ha">1 246 ха</dt><dd data-en="the saved area in the screenshots">запазеният район от снимките</dd></div>
+      <div><dt data-en="7 MB">7 МБ</dt><dd data-en="its topographic map on the phone">топографската му карта в телефона</dd></div>
+      <div><dt>0</dt><dd data-en="bars of signal needed after that">чертички обхват, нужни след това</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sighting" id="sighting">
+  <div class="wrap">
+    <div class="intro">
+      <h2 data-en="A sighting takes three taps">Наблюдение с три докосвания</h2>
+      <p data-en="Tap plus, pick the animal, say what you found. It is saved at once and the phone vibrates, so your eyes stay on the forest. Try it here.">Докосвате плюса, избирате животното и какво сте открили. Записва се веднага и телефонът вибрира, така че очите ви остават в гората. Пробвайте тук.</p>
+    </div>
+    <div class="demo">
+      <svg id="demoMap" viewBox="420 180 720 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Примерна карта с наблюдения" data-en-label="Sample map with sightings"><use href="#terrain"/><path class="area" d="M560 270 850 215 1050 330 1030 590 800 700 560 610Z"/><g id="demoPins"></g></svg>
+      <div class="sheet" id="sheet" tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+
+<section class="hunt" id="hunt">
+  <div class="wrap">
+    <div class="pair">
+      <div class="phone"><img loading="lazy" src="img/hunt.webp" width="540" height="1200" alt="Лов в ход: време, разстояние и наблюдения" data-en-alt="A hunt in progress: time, distance and sightings"></div>
+      <div class="phone"><img loading="lazy" src="img/hunt-summary.webp" width="540" height="1200" alt="Обобщение след лова" data-en-alt="The summary after the hunt"></div>
+    </div>
+    <div>
+      <h2 data-en="One button starts the hunt">Един бутон започва лова</h2>
+      <p class="lead" data-en="Your track records by itself, even with the screen off. Everything you add on the way belongs to that hunt.">Тракът се записва сам, дори при изключен екран. Всичко, което добавите по пътя, влиза в този лов.</p>
+      <h3 data-en="While you are out">Докато сте навън</h3>
+      <p data-en="Time, distance and sightings stay in view. Guide me shows the distance and direction to any stand, feeder or sighting.">Времето, разстоянието и наблюденията са пред вас. „Води ме“ показва разстоянието и посоката до всяко чакало, хранилка или наблюдение.</p>
+      <h3 data-en="When you are done">Когато приключите</h3>
+      <p data-en="You get a summary with the weather, room for notes, and a button to share the hunt with the group. It goes into the journal, where you can search by name, animal or a word from your notes.">Получавате обобщение с времето, място за бележки и бутон за споделяне с групата. Ловът остава в дневника, където търсите по име, животно или дума от бележките.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wind">
+  <svg class="land" viewBox="430 40 1170 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <use href="#terrain"/>
+    <g id="cone"><path d="M0 0 -150 -330Q0 -400 150 -330Z"/></g>
+    <g id="windPins"></g>
+  </svg>
+  <div class="wrap">
+    <div class="panel">
+      <h2 data-en="See where your scent goes">Вижте накъде отива миризмата ви</h2>
+      <p data-en="Choose where the wind blows from. In the app you can also fetch it from the internet, and the cone clears after three hours, because the wind will have changed.">Изберете откъде духа. В приложението можете и да вземете вятъра от интернет, а конусът изчезва след три часа, защото вятърът вече се е променил.</p>
+      <div class="dial" id="dial" role="group" aria-label="Откъде духа вятърът" data-en-label="Where the wind blows from"></div>
+      <p id="windText" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="dark">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Easy on your eyes before dawn">Щади очите преди изгрев</h2>
+      <p class="lead" data-en="The topographic map goes dark at sunset and light again at sunrise. Red light turns the whole app red and protects your night vision.">Топографската карта потъмнява при залез и изсветлява при изгрев. Червената светлина оцветява цялото приложение и пази нощното ви зрение.</p>
+      <button type="button" id="redBtn">Направи страницата червена</button>
+      <p class="note" data-en="Sunrise, sunset and moon phase are in the menu, also offline. Red light needs Android 10 or newer on Android phones.">Изгревът, залезът и фазата на луната са в менюто, също и офлайн. При Android червената светлина изисква версия 10 или по-нова.</p>
+    </div>
+    <div class="split">
+      <div class="phone"><img loading="lazy" src="img/night.webp" width="540" height="1200" alt="Нощни цветове" data-en-alt="Night colours"></div>
+      <div class="phone"><img loading="lazy" src="img/red-light.webp" width="540" height="1200" alt="Червена светлина" data-en-alt="Red light"></div>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="group">
+  <div class="wrap">
+    <div>
+      <h2 data-en="Share with the group, not with a server">Споделяте с групата, не със сървър</h2>
+      <p class="lead" data-en="Your data stays on your phone until you send it yourself, as a file, through Viber, WhatsApp or any other app.">Данните остават на телефона ви, докато сами не ги изпратите като файл през Viber, WhatsApp или друго приложение.</p>
+      <ul>
+        <li data-en="The app remembers what each person already has and sends only what is new.">Приложението помни какво има всеки и изпраща само новото.</li>
+        <li data-en="Whoever receives the file ticks what to import. Their own records never change.">Който получи файла, отмята какво да внесе. Неговите записи не се променят.</li>
+        <li data-en="Each person's data can be hidden on the map.">Данните на всеки човек могат да се скрият от картата.</li>
+      </ul>
+    </div>
+    <div class="phone"><img loading="lazy" src="img/share.webp" width="540" height="1200" alt="Изпращане на данни до един човек от групата" data-en-alt="Sending data to one person in the group"></div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <h2 data-en="The rest of the kit">Останалото в раницата</h2>
+    <div class="arrows"><button type="button" id="prev" aria-label="Назад" data-en-label="Previous">←</button><button type="button" id="next" aria-label="Напред" data-en-label="Next">→</button></div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" role="region" aria-label="Още функции" data-en-label="More features">
+    <figure><div class="crop"><img loading="lazy" src="img/territory.webp" width="540" height="1200" alt=""></div><figcaption><h3 data-en="Territories and zones">Територии и зони</h3><p data-en="Tap the corners or walk the border. The size in hectares updates as you go.">Докосвате ъглите или обикаляте границата. Площта в хектари се обновява веднага.</p></figcaption></figure>
+    <figure><div class="crop low"><img loading="lazy" src="img/quick-look.webp" width="540" height="1200" alt=""></div><figcaption><h3 data-en="Markers">Маркери</h3><p data-en="Stands, feeders, trail cameras, water, parking and access, with notes and photos.">Чакала, хранилки, фотокапани, водопои, паркинги и подходи, с бележки и снимки.</p></figcaption></figure>
+    <figure><div class="crop"><img loading="lazy" src="img/relief.webp" width="540" height="1200" alt=""></div><figcaption><h3 data-en="Relief">Релеф</h3><p data-en="Hillshade and elevation colours that bring out ridges and gullies.">Сенки и цветове по височина, които открояват хълмове и дерета.</p></figcaption></figure>
+    <figure><div class="crop"><img loading="lazy" src="img/layers.webp" width="540" height="1200" alt=""></div><figcaption><h3 data-en="Three map types">Три вида карта</h3><p data-en="Topographic, satellite and hybrid. You choose what is shown on top.">Топографска, сателитна и хибридна. Вие избирате какво се вижда отгоре.</p></figcaption></figure>
+    <figure><div class="crop"><img loading="lazy" src="img/journal.webp" width="540" height="1200" alt=""></div><figcaption><h3 data-en="Journal">Дневник</h3><p data-en="Every hunt, sighting, marker and track, with totals and a filter by person.">Всички ловове, наблюдения, маркери и тракове, с общ брой и филтър по човек.</p></figcaption></figure>
+    <figure><div class="crop"><img loading="lazy" src="img/menu.webp" width="540" height="1200" alt=""></div><figcaption><h3 data-en="Backup and export">Копие и експорт</h3><p data-en="One backup file with data and photos, plus GPX and GeoJSON for other map apps.">Един файл с данните и снимките, а също GPX и GeoJSON за други карти.</p></figcaption></figure>
+  </div>
+  <div class="wrap"><p class="note" data-en="The screenshots show the Bulgarian version of the app with made-up data. The app is also in English.">Данните на снимките са измислени. Приложението е на български и английски.</p></div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 data-en="Questions">Въпроси</h2>
+    <div>
+      <details open><summary data-en="Does it really work without internet?">Наистина ли работи без интернет?</summary><p data-en="Yes, for the areas you saved. GPS, sightings, tracks, hunts, the journal and backups never need internet. Only new map areas, online aerial photos and the wind forecast do.">Да, за районите, които сте запазили. GPS, наблюденията, траковете, ловът, дневникът и резервните копия никога не изискват интернет. Нужен е само за нови райони, онлайн снимки от въздуха и вятъра от интернет.</p></details>
+      <details><summary data-en="Who can see my data?">Кой вижда данните ми?</summary><p data-en="Only you, until you send someone a file. If you ask for the wind from the internet, only your approximate area (about 10 km) is sent. While you are online, the map services see which part of the map is loaded.">Само вие, докато не изпратите файл на някого. Ако вземете вятъра от интернет, се изпраща само приблизителният ви район (около 10 км). Докато сте онлайн, картовите услуги виждат коя част от картата се зарежда.</p></details>
+      <details><summary data-en="Are photos shared with the group?">Споделят ли се снимките с групата?</summary><p data-en="No. Photos stay on your phone. They are included in your own backup file.">Не. Снимките остават на телефона ви. Влизат само във вашето резервно копие.</p></details>
+      <details><summary data-en="What happens if I delete the app?">Какво става, ако изтрия приложението?</summary><p data-en="Its data is deleted too, because it exists only on your phone. Make a backup before you reinstall or change phones.">Изтриват се и данните, защото са само на телефона ви. Направете резервно копие, преди да преинсталирате или да смените телефона.</p></details>
+      <details><summary data-en="Can I install it now?">Мога ли да го инсталирам сега?</summary><p data-en="Not from an app store. The features are built, and testing on real phones in the field is still ahead.">Още го няма в магазините за приложения. Функциите са готови, а тестовете на терен с истински телефони предстоят.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big" data-en="Good hunting.">Наслука!</p>
+    <div>
+      <p data-en='Map data in the screenshots © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), tiles from <a href="https://openfreemap.org">OpenFreeMap</a>. Terrain: Mapzen Terrain Tiles, EU-DEM, Copernicus. Wind in the app: <a href="https://open-meteo.com">Open-Meteo</a>, CC BY 4.0.'>Картни данни на снимките © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), плочки от <a href="https://openfreemap.org">OpenFreeMap</a>. Релеф: Mapzen Terrain Tiles, EU-DEM, Copernicus. Вятър в приложението: <a href="https://open-meteo.com">Open-Meteo</a>, CC BY 4.0.</p>
+      <p data-en='Animal icons: <a href="https://game-icons.net">game-icons.net</a> by Caro Asercion, Lorc and Delapouite, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, recoloured. The terrain drawn on this page is imaginary.'>Икони на животни: <a href="https://game-icons.net">game-icons.net</a> от Caro Asercion, Lorc и Delapouite, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, с променени цветове. Теренът, нарисуван на тази страница, е измислен.</p>
+    </div>
+  </div>
+</footer>
+<div class="redlight" aria-hidden="true"></div>
+<script src="terrain.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
