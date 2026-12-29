@@ -33,6 +33,8 @@
     s.sky = s.sky.flatMap(rgb); s.light = rgb(s.light).map((v) => v * s.power); s.amb = rgb(s.amb);
     s.slide ??= [0, 0]; s.far ??= 1; s.moon = s.night === 1 && s.power < 0.7 ? 1 : 0;
   }
+  // How strong each shade behind the text is per scene: from below, from the side, all over.
+  const SHADE = (i) => [i === 0 || i === 9 ? 1 : 0, i === 1 || i === 2 || i === 7 ? 1 : 0, i === 8 ? 0.84 : narrow.matches && (i === 2 || i === 7) ? 0.6 : 0];
   const blend = (a, b, t) => Array.isArray(a) ? a.map((v, i) => mix(v, b[i], t)) : mix(a, b, t);
   const sections = all("[data-scene]");
 
@@ -46,7 +48,7 @@
       const p = clamp(-r.top / Math.max(1, r.height - vh));
       if (el.id === "area") load = clamp(p * 1.25);
       if (el.id === "hunt") track = clamp(p * 1.2);
-      if ((el.id === "kit" || el.id === "faq") && r.top <= 0 && r.bottom >= vh) covered = true;
+      if (el.id === "kit") { const fade = Math.min(vh * 0.46, 420); covered = r.top <= -fade && r.bottom >= vh + fade; }
     });
     return { u, load, track, covered };
   };
@@ -124,6 +126,9 @@
     const u = clamp(now.u, 0, SCENES.length - 1), i = Math.min(SCENES.length - 2, u | 0), f = ease(u - i), a = SCENES[i], b = SCENES[i + 1], near = Math.round(u);
     const v = (k) => blend(a[k], b[k], f);
     hud(now.load, now.track, mix(a.t + (i === 3 ? now.track * 4.3 : 0), b.t, u - i), near === 3 && now.track > 0.06 ? ["На лов", "On the hunt"] : SCENES[near].label);
+    // Red light belongs to its own section, so it ends when the visitor scrolls on.
+    if (shot === "red" && near !== 2) setShot(beforeRed);
+    [...$("shade").children].forEach((el, k) => { el.style.opacity = mix(SHADE(i)[k], SHADE(i + 1)[k], f).toFixed(3); });
     if (at.covered) return void (moving && wake());
 
     const sky = v("sky"), far = narrow.matches ? v("far") : 1, to = v("to"), slide = v("slide");
@@ -274,13 +279,11 @@
   const drawModes = () => {
     for (const b of all("[data-set]")) b.setAttribute("aria-pressed", b.dataset.set === shot);
     for (const i of $("modePhone").children) i.setAttribute("aria-hidden", i.dataset.shot !== shot);
-    $("red").setAttribute("aria-pressed", shot === "red");
     // The screenshot is red already, so the page's red layer is all that is added.
     root.toggleAttribute("data-red", shot === "red");
   };
   const setShot = (s) => { if (s !== "red") beforeRed = s; shot = s; drawModes(); };
   document.querySelector(".modes").addEventListener("click", (e) => e.target.dataset.set && setShot(e.target.dataset.set));
-  $("red").addEventListener("click", () => setShot(shot === "red" ? beforeRed : "red"));
 
   // ---- Kit ----
   $("kitList").addEventListener("click", (e) => {

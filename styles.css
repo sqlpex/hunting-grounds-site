@@ -35,6 +35,13 @@ section[id]{scroll-margin-top:0}
 #sun{position:absolute;left:0;top:0;width:90vmax;height:90vmax;margin:-45vmax;border-radius:50%;will-change:transform}
 .giant{z-index:-3;font-size:min(16.6vw,60vh);line-height:.8;white-space:nowrap;text-transform:uppercase;max-width:none;letter-spacing:-.012em;pointer-events:none}
 #land{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+/* Shade behind text that sits straight on the land: from below, from the side, all over.
+   It stays still and main.js fades it, so no section shows an edge as it scrolls past. */
+.shade{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.shade i{position:absolute;inset:0;opacity:0}
+.shade i:nth-child(1){top:38%;background:linear-gradient(#0b100d00,#0b100dd9 78%)}
+.shade i:nth-child(2){right:30%;background:linear-gradient(90deg,#0b100dd9 25%,#0b100d00)}
+.shade i:nth-child(3){background:var(--deep)}
 .flat #land{display:none}.flat .sky{background:url(img/still.webp) center/cover!important}.flat .sky>*{display:none}
 #pins{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .flat #pins{display:none}
@@ -53,22 +60,19 @@ section[id]{scroll-margin-top:0}
 
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:max(14px,env(safe-area-inset-top)) var(--gut) 0;pointer-events:none}
 header>*{pointer-events:auto}
-.brand,.clock,nav,#red,#lang,#burger{background:#141b16f0;border-radius:26px;min-height:52px}
+.brand,.clock,nav,#lang,#burger{background:#141b16f0;border-radius:26px;min-height:52px}
 .brand{display:flex;align-items:center;gap:10px;padding:0 20px 0 12px;font-weight:800;text-decoration:none;white-space:nowrap}
 .clock{display:flex;align-items:center;gap:10px;padding:0 18px;margin-right:auto;font-size:16px;white-space:nowrap}
 .clock b{font-size:29px;color:var(--orange);font-variant-numeric:tabular-nums;min-width:2.05em;line-height:1}
 nav{display:flex;align-items:center;padding:4px 6px;position:static;inset:auto;width:auto;height:auto;margin:0;border:0;color:inherit;overflow:visible}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:22px;text-decoration:none;font-size:16px;font-weight:500;transition:background .2s}
-nav a:hover,#lang:hover,#red:hover,#burger:hover{background:var(--raised)}
+nav a:hover,#lang:hover,#burger:hover{background:var(--raised)}
 nav a[aria-current]{background:var(--orange);color:var(--on-orange);font-weight:700}
-#red,#lang,#burger{width:52px;padding:0;display:grid;place-items:center;font-size:16px;font-weight:700;transition:background .2s}
-#red i{width:20px;height:20px;border-radius:50%;background:#e8301c;box-shadow:0 0 0 4px #e8301c40;transition:box-shadow .2s}
-#red[aria-pressed=true] i{box-shadow:0 0 0 4px var(--forest),0 0 0 7px #e8301c}
+#lang,#burger{width:52px;padding:0;display:grid;place-items:center;font-size:16px;font-weight:700;transition:background .2s}
 #burger{display:none}#burger svg{width:24px}
 
 .hero{min-height:100vh;min-height:100svh;display:grid;align-items:end}
 .hero .giant{position:absolute;left:0;right:0;top:clamp(86px,13.5vh,150px);text-align:center;color:#fff3dc}
-.hero::after,footer::after{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:-1;background:linear-gradient(#0b100d00,#0b100dd9 78%);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 6vw;align-items:end;padding-bottom:clamp(28px,5.5vh,60px)}
 .hero .wrap>div{display:grid;gap:22px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;max-width:none}
@@ -78,8 +82,6 @@ nav a[aria-current]{background:var(--orange);color:var(--on-orange);font-weight:
 .cta svg{width:24px;transition:transform .3s var(--ease)}.cta:hover svg{transform:translateY(4px)}
 
 section:not(.hero,.tall,.kit,.faq){min-height:100vh;min-height:100svh;display:grid;align-items:center;padding-block:100px 60px}
-/* Shade behind text that sits straight on the land. */
-.left .stick::before,.dark::before,.group::before{content:"";position:absolute;inset:0 30% 0 0;z-index:-1;background:linear-gradient(90deg,#0b100dd9 25%,#0b100d00);pointer-events:none}
 .tall{height:290vh}
 .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-items:center;padding-block:80px 24px}
 .right .wrap{display:grid;justify-items:end}
@@ -145,7 +147,7 @@ dd{font-size:15px;line-height:1.3;color:var(--soft);margin-top:4px}
 .dial svg{position:absolute;inset:62px;width:100px;height:100px;transition:transform .6s var(--ease);pointer-events:none}
 
 /* Midday: the map's own green, flat and bright. */
-.kit{background:var(--map);color:var(--ink);padding-block:clamp(90px,8vw,120px)}
+.kit{--fade:min(46vh,420px);background:linear-gradient(#c9dba900,var(--map) var(--fade),var(--map) calc(100% - var(--fade)),#c9dba900);color:var(--ink);padding-block:calc(var(--fade) + 20px)}
 .kit :focus-visible{outline-color:var(--ink)}
 .kit .note{color:#36432f;margin-top:36px}
 .kit .wrap>h2{margin-bottom:clamp(24px,3vw,44px)}
@@ -168,7 +170,7 @@ dd{font-size:15px;line-height:1.3;color:var(--soft);margin-top:4px}
 .group li{padding:14px 0;border-top:1px solid #eef1e44d;max-width:56ch}
 .group .copy{text-shadow:0 1px 14px #1a0c04b0}
 
-.faq{background:var(--deep);padding-block:clamp(90px,10vw,150px)}
+.faq{padding-block:clamp(90px,10vw,150px)}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 6vw}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
@@ -204,7 +206,7 @@ footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px 6vw;font-size:1
   .stick{align-items:end;padding-bottom:16px}
   .stick .copy{gap:14px}.stick h2{font-size:clamp(34px,9.6vw,46px)}
   .stick .lead{font-size:16px;line-height:1.4}
-  .left .stick::before{content:"";position:absolute;inset:26% 0 0;z-index:-1;background:linear-gradient(#0b100d00,#0b100dd9 40%)}
+  .shade i:nth-child(2){inset:26% 0 0;background:linear-gradient(#0b100d00,#0b100dd9 40%)}
   section.left:not(.tall),section.right:not(.tall){align-items:end;padding-block:42vh 16px}
   .right .wrap{justify-items:center}
   .panel{width:min(100%,600px)}
