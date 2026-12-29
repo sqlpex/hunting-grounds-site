@@ -6,8 +6,11 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 
 - `index.html`: all text. Bulgarian is in the page, English is beside it in `data-en`.
 - `styles.css`: colours and layout.
-- `terrain.js`: draws the imaginary map used as the background.
-- `main.js`: day/night/red light, the sighting demo, the wind dial and the language switch.
+- `scene.js`: the 3D landscape behind the page (WebGL2, no library): imaginary terrain, trees, light, mist and the map that loads tile by tile.
+- `main.js`: the hunting day (`SCENES`: time, camera and light for each section), the sighting demo, the wind dial, red light and the language switch.
+- `img/still.webp`: shown behind the page when a browser has no WebGL2. `img/og.jpg`: the picture in link previews.
+
+Visitors who ask their device for less motion get still views, one per section. To try the page on your computer, run `python -m http.server` in this folder and open http://localhost:8000.
 
 ## Credits
 
